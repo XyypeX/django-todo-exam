@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>TODO List</title></head>
+<body>
+    <h1>TODO List</h1>
+    <a href="{% url 'task_create' %}">Add New Task</a>
+    
+    {% if tasks %}
+        <ul>
+        {% for task in tasks %}
+            <li>
+                <strong>{{ task.title }}</strong><br>
+                {{ task.description|truncatewords:20 }}<br>
+                <small>Created: {{ task.created_at|date:"d.m.Y H:i" }}</small><br>
+                Status: {% if task.completed %}✅ Done{% else %}❌ Not Done{% endif %}<br>
+                <a href="{% url 'task_update' task.pk %}">Edit</a> | 
+                <a href="{% url 'task_delete' task.pk %}">Delete</a>
+            </li>
+            <hr>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No tasks yet. Create your first task!</p>
+    {% endif %}
+</body>
+</html>
